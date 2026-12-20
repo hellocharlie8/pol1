@@ -1,5 +1,6 @@
 # CM11 — Cloudflare copy
 
+
 A standalone copy of CM11 that runs on Cloudflare Workers (the free plan is enough).
 It uses no Lovable packages or services. The site stays behind the shared password,
 and the PDF template and background image are bundled into the server code
