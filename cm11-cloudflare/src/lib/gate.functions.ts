@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { redirect } from "@tanstack/react-router";
 import { z } from "zod";
-import { SECTIONS, getGateSession, isUnlocked, passwordMatches } from "./gate.server";
+import { SECTIONS, getEnvVar, getGateSession, isUnlocked, passwordMatches } from "./gate.server";
 
 async function requireUnlocked() {
   if (!(await isUnlocked())) throw redirect({ to: "/entrar" });
@@ -10,7 +10,7 @@ async function requireUnlocked() {
 export const unlockSite = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ password: z.string().max(200) }).parse(d))
   .handler(async ({ data }) => {
-    const expected = process.env["SITE_PASSWORD"];
+    const expected = getEnvVar("SITE_PASSWORD");
     if (!expected) throw new Error("SITE_PASSWORD is not set");
     if (!passwordMatches(data.password, expected)) return { ok: false as const };
     const session = await getGateSession();
