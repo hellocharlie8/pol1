@@ -1,6 +1,6 @@
 {
   // Change "name" to rename the Worker (it becomes <name>.<your-subdomain>.workers.dev).
-  "name": "cm11",
+  "name": "pol1",
   "compatibility_date": "2026-06-01",
   "compatibility_flags": ["nodejs_compat"],
   // Keeps values set in the Cloudflare dashboard when a new version is deployed.
