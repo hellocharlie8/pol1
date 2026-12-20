@@ -1,6 +1,5 @@
 import { useSession } from "@tanstack/react-start/server";
 import { createHash, timingSafeEqual } from "node:crypto";
-import { env } from "cloudflare:workers";
 // Bundled into the server code only (never the public folder), so they stay behind the password.
 import pdfData from "@/private/plantilla-chuleta-tipex.pdf?inline";
 import fondoData from "@/private/plantilla-chuleta-fondo.png?inline";
@@ -8,8 +7,13 @@ import fondoData from "@/private/plantilla-chuleta-fondo.png?inline";
 export type GateSession = { unlocked?: boolean };
 
 export function getEnvVar(name: string): string | undefined {
-  const cfEnv = env as Record<string, string | undefined>;
-  return cfEnv?.[name] ?? process.env[name];
+  const g = globalThis as Record<string, any>;
+  return (
+    process.env?.[name] ??
+    g.__env__?.[name] ??
+    g.process?.env?.[name] ??
+    (import.meta.env as Record<string, string | undefined>)?.[name]
+  );
 }
 
 // Built per call: env is injected per request. Secure cookie: sign-in only works over https (or localhost).
